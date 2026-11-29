@@ -1,5 +1,6 @@
 :root {
     --input-border: 2px solid black;
+    --focus-color: rgb(0, 195, 255);
 }
 
 * {
@@ -9,11 +10,12 @@
 }
 
 *:focus {
-    outline-color: rgb(0, 195, 255);
+    outline-color: var(--focus-color);
 }
 
 html {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1.4rem;
 }
 
 body {
@@ -30,12 +32,10 @@ body {
 .label,
 .input {
     display: block;
-    font-size: 1.5rem;
-
+    font-size: inherit;
 }
 
 .label {
-    font-size: 1.5rem;
     margin: var(--paddings) 0;
 }
 
@@ -58,7 +58,7 @@ body {
 }
 
 .submit {
-    font-size: 1.6rem;
+    font-size: 1.1rem;
     background-color: black;
     color: white;
     padding: 1rem 4rem;
@@ -87,6 +87,11 @@ aside {
     width: 30px;
 }
 
+.eye-button:focus .eye-icon {
+    color: var(--focus-color);
+}
+
+
 .eye-button {
     position: absolute;
     top: var(--input-border-size);
@@ -101,20 +106,18 @@ aside {
 
 .progress-bar {
     --progress: attr(data-value type(<number>), 0);
-    width: clamp(100px, 80%, 500px);
+    width: clamp(100px, 50%, 500px);
     aspect-ratio: 1;
     position: relative;
     display: grid;
     place-items: center;
     margin-block-end: 20px;
     align-self: center;
-    font-size: 2rem;
+    font-size: 1.5rem;
     color: gray;
-    background: conic-gradient(
-        from 180deg,
-        black calc(var(--progress) * 1%),
-        lightgray 0
-    );
+    background: conic-gradient(from 180deg,
+            black calc(var(--progress) * 1%),
+            lightgray 0);
     border-radius: 50%;
     isolation: isolate;
 }
@@ -133,12 +136,14 @@ aside {
     font-weight: normal;
     text-align: center;
     margin-block-end: 2rem;
+    font-size: 1.1rem;
 }
 
 .checklist {
     background-color: #E5E5E5;
-    padding: max(10px, 5vw);
-    border-radius: 1rem;
+    padding: max(10px, 4vw);
+    border-radius: 2rem;
+    line-height: 2rem;
 }
 
 .checklist>ul {
@@ -146,11 +151,15 @@ aside {
     padding: 0;
     margin: 0;
     overflow: hidden;
-    white-space: nowrap;
 }
 
-@media screen and (min-width: 300px) {
+.accomplished {
+    text-decoration: line-through;
+    color: #A9A9A9;
+}
+
+/* @media screen and (min-width: 300px) {
     body {
         flex-direction: column;
     }
-}
+} */
